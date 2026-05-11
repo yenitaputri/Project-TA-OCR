@@ -211,7 +211,6 @@ def extract_layanan_from_third_page(pdf_path: str, dpi: int = 300):
         if not line:
             continue
 
-        # buang angka dan noise
         line = re.sub(r'^\d+\s*', '', line)
         line = re.sub(r'[^A-Za-z\s\+]', ' ', line)
         line = re.sub(r'\s+', ' ', line).strip()
@@ -221,7 +220,7 @@ def extract_layanan_from_third_page(pdf_path: str, dpi: int = 300):
 
         lines.append(line)
 
-    # ambil unik
+  
     layanan = list(dict.fromkeys(lines))
 
     doc.close()
@@ -246,11 +245,10 @@ def crop_nama_pic_area(page_img: Image.Image):
 def clean_nama_pic(text: str):
     text = re.sub(r'\s+', ' ', text).strip()
 
-    # buang label umum yang mungkin ikut kebaca
+ 
     text = re.sub(r'^Nama\s+', '', text, flags=re.IGNORECASE)
     text = re.sub(r'\b(Jabatan|Telepon|Faksimili|E-mail)\b.*$', '', text, flags=re.IGNORECASE)
 
-    # sisakan huruf dan spasi
     text = re.sub(r'[^A-Za-z\s\.\'-]', ' ', text)
     text = re.sub(r'\s+', ' ', text).strip()
 
